@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Instruções — Cardápio Digital para WhatsApp (R$ 40)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm 16mm;
+      @bottom-left {
+        content: "Cardápio Digital para WhatsApp";
+        font-family: "Outfit", "DejaVu Sans", sans-serif;
+        font-size: 8.5pt;
+        color: #8A7468;
+      }
+      @bottom-right {
+        content: "Página " counter(page);
+        font-family: "Outfit", "DejaVu Sans", sans-serif;
+        font-size: 8.5pt;
+        color: #8A7468;
+      }
+    }
+    @page :first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+    :root {
+      --vinho: #8C2F1B;
+      --vinho-escuro: #6E2213;
+      --creme: #F7F0E6;
+      --ocre: #C4841D;
+      --texto: #2A1C14;
+      --suave: #5C463B;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "Outfit", "DejaVu Sans", sans-serif;
+      color: var(--texto);
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    h1, h2, h3 { font-family: "Fraunces", "DejaVu Serif", serif; color: var(--vinho); page-break-after: avoid; }
+    h2 {
+      font-size: 16pt; margin: 1.3em 0 0.45em;
+      padding-bottom: 0.15em;
+      border-bottom: 2px solid #E8D3A8;
+    }
+    h3 { font-size: 12.5pt; margin: 1em 0 0.35em; color: var(--vinho-escuro); }
+    p { margin: 0 0 0.7em; }
+    ul, ol { margin: 0 0 0.8em; padding-left: 1.2em; }
+    li { margin: 0.2em 0; }
+    strong { color: var(--vinho-escuro); }
+    a { color: var(--vinho); }
+
+    .capa {
+      min-height: 297mm;
+      background: var(--creme);
+      padding: 28mm 18mm 20mm;
+      position: relative;
+      page-break-after: always;
+    }
+    .capa::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 14mm;
+      background: var(--vinho);
+    }
+    .capa .selo {
+      display: inline-block;
+      background: var(--vinho);
+      color: #FFF8EE;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 22mm;
+    }
+    .capa h1 {
+      font-size: 34pt;
+      line-height: 1.12;
+      margin: 0 0 8mm;
+      letter-spacing: -0.02em;
+    }
+    .capa .sub {
+      font-size: 14pt;
+      color: var(--suave);
+      max-width: 140mm;
+      margin-bottom: 16mm;
+    }
+    .capa .box {
+      background: #fff;
+      border: 1px solid #E8D3A8;
+      border-radius: 10px;
+      padding: 6mm 7mm;
+      max-width: 150mm;
+    }
+    .capa .box h2 {
+      font-size: 12pt;
+      margin: 0 0 3mm;
+      border: 0;
+      color: var(--vinho);
+    }
+    .capa .nota {
+      font-size: 9.5pt;
+      color: var(--suave);
+      margin: 5mm 0 0;
+    }
+
+    .lead { font-size: 12pt; color: var(--suave); margin-bottom: 1em; }
+    .passo { page-break-inside: avoid; }
+    .dica, .alerta, .ok {
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 0.6em 0 1em;
+      page-break-inside: avoid;
+    }
+    .dica { background: #FFF6E0; border-left: 4px solid var(--ocre); }
+    .alerta { background: #FDECEA; border-left: 4px solid var(--vinho); }
+    .ok { background: #E8F8EE; border-left: 4px solid #25D366; }
+    .dica p, .alerta p, .ok p { margin: 0; }
+
+    pre, code { font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace; }
+    pre {
+      background: #2A1C14;
+      color: #F7F0E6;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 8.2pt;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      page-break-inside: avoid;
+      margin: 0.4em 0 0.9em;
+    }
+    code.inline {
+      background: #F3E6D2;
+      color: var(--vinho-escuro);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    figure {
+      margin: 0.6em 0 1em;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    figure img { max-width: 100%; height: auto; }
+    figcaption {
+      font-size: 8.5pt;
+      color: var(--suave);
+      margin-top: 4px;
+    }
+    .duo {
+      display: flex;
+      gap: 8mm;
+      align-items: flex-start;
+      page-break-inside: avoid;
+      margin: 8px 0 14px;
+    }
+    .duo figure { flex: 1; margin: 0; }
+    .duo img { width: 100%; max-height: 210mm; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.4em 0 1em;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #E4D2BE;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--creme); color: var(--vinho); }
+    .toc { page-break-after: auto; }
+    .toc ol { padding-left: 1.4em; }
+    .toc li { margin: 0.35em 0; }
+    .faq dt { font-weight: 700; color: var(--vinho-escuro); margin-top: 0.7em; }
+    .faq dd { margin: 0.2em 0 0.5em 0; }
+  </style>
+</head>
+<body>
+
+<section class="capa">
+  <div class="selo">Guia prático · produto digital · R$ 40</div>
+  <h1>Cardápio Digital<br>para WhatsApp</h1>
+  <p class="sub">Passo a passo para o dono do negócio editar o cardápio, publicar de graça na internet e gerar o QR code para o balcão e as mesas.</p>
+  <div class="box">
+    <h2>O que este guia ensina</h2>
+    <ul>
+      <li>Abrir e editar o arquivo HTML no computador</li>
+      <li>Trocar nome, logo, cores, itens, preços, fotos e WhatsApp</li>
+      <li>Publicar de graça no Netlify ou na Vercel</li>
+      <li>Gerar o QR code e divulgar o cardápio</li>
+    </ul>
+    <p class="nota">Linguagem simples, para quem não é de informática. Não é preciso pagar mensalidade, nem ter site, nem banco de dados. Em português do Brasil.</p>
+  </div>
+</section>
+
+<section class="toc">
+  <h2>Conteúdo</h2>
+  <ol>
+    <li>O que você recebeu e como funciona</li>
+    <li>O que você vai precisar</li>
+    <li>Abrir o arquivo HTML</li>
+    <li>Trocar o nome, o endereço e o horário</li>
+    <li>Trocar a logo</li>
+    <li>Trocar as cores</li>
+    <li>Trocar os itens, os preços e as fotos</li>
+    <li>Colocar o número do WhatsApp</li>
+    <li>Testar no computador e no celular</li>
+    <li>Publicar de graça no Netlify</li>
+    <li>Alternativa: publicar na Vercel</li>
+    <li>Gerar o QR code</li>
+    <li>Imprimir o QR e colocar no balcão e nas mesas</li>
+    <li>Divulgar no Instagram e no status do WhatsApp</li>
+    <li>Perguntas frequentes e erros comuns</li>
+  </ol>
+</section>
+
+<h2>1. O que você recebeu e como funciona</h2>
+<p class="lead">O cardápio é uma página na internet. O cliente aponta a câmera do celular para o QR code, abre o cardápio e toca em <strong>Pedir no WhatsApp</strong>. A conversa chega no seu WhatsApp, já com uma mensagem pronta.</p>
+<p>O produto é vendido a <strong>R$ 40</strong>, em pagamento único. O visual é escuro e editorial: fundo quase preto, texto creme e detalhes em sálvia (verde acinzentado), pensado primeiro para o celular.
+</p>
+<p>Você não paga mensalidade. Não tem painel, senha de cliente nem banco de dados. Tudo fica em <strong>um único arquivo</strong> chamado <code class="inline">cardapio-template.html</code>. Quando quiser mudar um preço, você edita o arquivo e publica de novo (leva poucos minutos).</p>
+<p>Neste pacote você encontra:</p>
+<ul>
+  <li><code class="inline">cardapio-template.html</code> — o modelo em branco, para preencher com o seu negócio.</li>
+  <li><code class="inline">exemplo-lanchonete-bh.html</code> — um exemplo já preenchido (fictício) do <strong>Lanche do Zé</strong>, no Centro de Belo Horizonte, com 6 itens. Sirva de inspiração. O número de WhatsApp do exemplo não é real.</li>
+  <li>Este PDF de instruções.</li>
+  <li><code class="inline">qrcode-demo.png</code> — QR de demonstração apontando para <code class="inline">https://cardapio-demo.vercel.app</code>.</li>
+</ul>
+<div class="duo">
+  <figure>
+    <img src="screenshots/pdf-template.png" alt="Tela do modelo de cardápio no celular">
+    <figcaption>O modelo, ainda com textos de exemplo.</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/pdf-exemplo.png" alt="Tela do exemplo Lanche do Zé no celular">
+    <figcaption>O exemplo fictício do Lanche do Zé, já preenchido.</figcaption>
+  </figure>
+</div>
+
+<h2>2. O que você vai precisar</h2>
+<ul>
+  <li>Um computador (Windows, Mac ou Linux).</li>
+  <li>Um editor de texto. No Windows, o <strong>Bloco de Notas</strong> serve. Se puder, instale o <strong>VS Code</strong> (gratuito, em <code class="inline">https://code.visualstudio.com</code>) — as cores do texto ajudam a não apagar uma vírgula por engano.</li>
+  <li>Um navegador (Chrome, Edge, Firefox ou Safari).</li>
+  <li>O número do WhatsApp que vai receber os pedidos, com DDD.</li>
+  <li>Fotos dos pratos (opcional, mas deixam o cardápio bem mais bonito) e a logo do negócio, se tiver.</li>
+  <li>Uma conta de e-mail para criar, de graça, uma conta no Netlify ou na Vercel. Não é preciso cartão de crédito no plano gratuito.</li>
+</ul>
+
+<h2>3. Abrir o arquivo HTML</h2>
+<div class="passo">
+  <ol>
+    <li>Copie o arquivo <code class="inline">cardapio-template.html</code> para uma pasta nova no computador, por exemplo <strong>Meu Cardapio</strong>. Trabalhe sempre nessa cópia, e guarde o original como reserva.</li>
+    <li>Se for usar fotos ou logo na mesma pasta, crie também uma pasta chamada <code class="inline">fotos</code> dentro de <strong>Meu Cardapio</strong>.</li>
+    <li>Clique com o botão direito no arquivo HTML → <strong>Abrir com</strong> → Bloco de Notas (ou VS Code).</li>
+    <li>Use a busca do editor (Ctrl+F ou Cmd+F) e procure por <code class="inline">EDITE AQUI</code>. É ali que ficam o nome, as cores, o WhatsApp e a lista de itens.</li>
+  </ol>
+  <div class="alerta">
+    <p><strong>Cuidado.</strong> Troque só o que está entre aspas. Não apague vírgulas <code class="inline">,</code>, dois-pontos <code class="inline">:</code>, chaves <code class="inline">{ }</code> nem colchetes <code class="inline">[ ]</code>. Se o cardápio “sumir” no navegador depois de uma edição, volte um passo (Ctrl+Z) ou reabra a cópia reserva.</p>
+  </div>
+</div>
+
+<h2>4. Trocar o nome, o endereço e o horário</h2>
+<p>No bloco <code class="inline">CONFIG</code>, no topo da parte que se edita, você vê algo assim:</p>
+<pre>const CONFIG = {
+  nome: "Lanchonete Exemplo",
+  slogan: "Um slogan curto (opcional)",
+  logo: "",
+  endereco: "Rua Exemplo, 100 — Bairro, Cidade/MG",
+  horario: "Segunda a sábado, 8h às 18h",
+  instagram: "",
+  whatsapp: "5531999999999",
+  mensagemWhatsApp: "Olá! Vi o cardápio e quero fazer um pedido.",
+  mostrarAvisoDeModelo: true,
+  ...
+};</pre>
+<p>Troque, entre aspas, para os dados do seu negócio. Exemplos:</p>
+<pre>  nome: "Padaria Dona Lina",
+  slogan: "Pão quentinho desde 1987",
+  endereco: "Rua das Flores, 50 — Centro, Betim/MG",
+  horario: "Segunda a sábado, 6h às 19h",
+  instagram: "https://instagram.com/padariadonalina",
+  mostrarAvisoDeModelo: false,</pre>
+<ul>
+  <li>Se não quiser slogan, endereço, horário ou Instagram, deixe as aspas vazias: <code class="inline">""</code>. O cardápio esconde o que estiver vazio.</li>
+  <li>Mude <code class="inline">mostrarAvisoDeModelo</code> para <code class="inline">false</code> quando o cardápio estiver pronto, para tirar o aviso amarelo da tela.</li>
+</ul>
+
+<h2>5. Trocar a logo</h2>
+<p>Há dois jeitos, do mais simples ao mais profissional:</p>
+<ol>
+  <li><strong>Não colocar logo.</strong> Deixe <code class="inline">logo: ""</code>. O cardápio mostra as iniciais do nome (por exemplo, “PL” para Padaria Lina).</li>
+  <li><strong>Colocar um arquivo na mesma pasta.</strong> Salve a imagem como <code class="inline">logo.png</code> (ou <code class="inline">logo.jpg</code>) dentro da pasta <strong>Meu Cardapio</strong> e escreva:</li>
+</ol>
+<pre>  logo: "logo.png",</pre>
+<p>O nome do arquivo precisa ser exatamente igual, inclusive maiúsculas e minúsculas. Prefira uma imagem quadrada, com fundo liso, de pelo menos 400 × 400 pixels.</p>
+<div class="dica">
+  <p>Se a logo estiver na internet, você também pode colar o link completo, começando com <code class="inline">https://</code>. Evite links do Google Drive ou do WhatsApp: eles costumam expirar ou bloquear a exibição em outros sites.</p>
+</div>
+
+<h2>6. Trocar as cores</h2>
+<p>Ainda no <code class="inline">CONFIG</code>, no bloco <code class="inline">cores</code>, cada cor é um código hexadecimal (o mesmo tipo usado no Canva ou no Word). O modelo vem em tons de terracota, pensados para um comércio mineiro, mas você pode trocar:</p>
+<pre>  cores: {
+    fundo: "#F7F0E6",
+    principal: "#8C2F1B",
+    texto: "#2A1C14",
+    destaque: "#C4841D",
+    botaoWhatsApp: "#25D366"
+  }</pre>
+<ul>
+  <li><strong>fundo</strong> — cor da página.</li>
+  <li><strong>principal</strong> — botões “Pedir”, título e detalhes.</li>
+  <li><strong>texto</strong> — cor das palavras.</li>
+  <li><strong>destaque</strong> — slogan e detalhes dourados.</li>
+  <li><strong>botaoWhatsApp</strong> — o botão verde. O verde oficial do WhatsApp é <code class="inline">#25D366</code>. Pode deixar assim.</li>
+</ul>
+<p>Para achar um código de cor, busque no Google por “seletor de cores” ou use o seletor do Canva. Copie o código com o <code class="inline">#</code> na frente.</p>
+
+<h2>7. Trocar os itens, os preços e as fotos</h2>
+<p>Logo abaixo do <code class="inline">CONFIG</code> está a lista <code class="inline">CATEGORIAS</code>. Cada categoria (por exemplo, Salgados, Bebidas) tem um nome e vários itens. Um item parece com isto:</p>
+<pre>{
+  nome: "Pão de queijo",
+  descricao: "Tradicional mineiro, assado na hora. Unidade.",
+  preco: 7.00,
+  foto: "fotos/pao-de-queijo.jpg"
+}</pre>
+<h3>Preço</h3>
+<p>Escreva o valor em reais com <strong>ponto</strong>, não com vírgula: <code class="inline">19.90</code> e não <code class="inline">19,90</code>. O cardápio mostra “R$ 19,90” sozinho, no formato brasileiro.</p>
+<h3>Acrescentar ou apagar um item</h3>
+<p>Para acrescentar, copie um bloco inteiro (das chaves <code class="inline">{</code> até <code class="inline">}</code>) e cole depois do item anterior. Coloque uma vírgula entre um item e outro. Para apagar, remova o bloco inteiro e confira se não ficou uma vírgula “solta” no fim da lista.</p>
+<h3>Acrescentar uma categoria</h3>
+<p>Copie uma categoria inteira (o bloco que começa com <code class="inline">nome: "Salgados"</code>) e troque o nome e os itens.</p>
+<h3>Fotos: na mesma pasta ou na internet</h3>
+<p>Você tem três opções:</p>
+<ol>
+  <li><strong>Sem foto.</strong> Deixe <code class="inline">foto: ""</code>. Aparece um retângulo escrito “Coloque a foto aqui”.</li>
+  <li><strong>Foto na pasta do cardápio (recomendado).</strong> Coloque o arquivo em <code class="inline">Meu Cardapio/fotos/</code> e aponte assim: <code class="inline">foto: "fotos/coxinha.jpg"</code>. Use nomes simples, sem acento e sem espaço: <code class="inline">pao-de-queijo.jpg</code> é melhor do que <code class="inline">Pão de Queijo 1.JPG</code>.</li>
+  <li><strong>Foto na internet.</strong> Cole um link que termine em .jpg, .png ou .webp e comece com <code class="inline">https://</code>. Bancos gratuitos como <strong>Unsplash</strong> (<code class="inline">https://unsplash.com</code>) e <strong>Pexels</strong> (<code class="inline">https://www.pexels.com</code>) permitem o uso das fotos; na hora de copiar o endereço, use o link da própria imagem, não o da página de busca.</li>
+</ol>
+<div class="alerta">
+  <p><strong>Não use</strong> foto copiada do link temporário do WhatsApp, do Facebook ou de um arquivo “compartilhado” do Google Drive sem link direto. Elas deixam de carregar depois de um tempo, e o cardápio fica com um buraco no lugar da imagem.</p>
+</div>
+<div class="dica">
+  <p>Na hora de publicar (passos 10 e 11), arraste a pasta inteira (<strong>Meu Cardapio</strong>), com o HTML e a pasta <code class="inline">fotos</code> juntos. Se você enviar só o HTML, as fotos da pasta não aparecem na internet.</p>
+</div>
+<figure>
+  <img src="screenshots/pdf-lanches.png" alt="Trecho do cardápio de exemplo com lanches e preços" style="max-height: 110mm; width: auto; max-width: 100%;">
+  <figcaption>No exemplo, cada item tem foto, descrição curta, preço em reais e o botão Pedir.</figcaption>
+</figure>
+
+<h2>8. Colocar o número do WhatsApp</h2>
+<p>O campo <code class="inline">whatsapp</code> deve ter <strong>somente números</strong>, neste formato:</p>
+<p style="text-align:center;font-size:14pt;font-weight:700;color:#8C2F1B;margin:0.4em 0 0.8em;">55 + DDD + número</p>
+<table>
+  <thead>
+    <tr><th>O que é</th><th>Exemplo (Belo Horizonte)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Código do Brasil</td><td>55</td></tr>
+    <tr><td>DDD</td><td>31</td></tr>
+    <tr><td>Número do celular (com o 9)</td><td>987654321</td></tr>
+    <tr><td>Como deve ficar no arquivo</td><td><code class="inline">5531987654321</code></td></tr>
+  </tbody>
+</table>
+<p>Não coloque parênteses, hífen, espaço ou o sinal de mais. Errado: <code class="inline">(31) 9 8765-4321</code>. Certo: <code class="inline">5531987654321</code>.</p>
+<p>A mensagem que o cliente envia vem do campo <code class="inline">mensagemWhatsApp</code>. Você pode deixar a frase pronta, por exemplo: <code class="inline">"Olá! Vi o cardápio da Padaria Dona Lina e quero fazer um pedido."</code></p>
+<p>Cada item também tem um botão <strong>Pedir</strong>. Ele abre o mesmo WhatsApp, já citando o nome daquele item.</p>
+<div class="ok">
+  <p>O link usado é o oficial do WhatsApp: <code class="inline">https://wa.me/55DDDNUMERO?text=...</code>. A mensagem vai acentuada e com espaços porque o próprio cardápio faz a codificação (urlencoded). Você não precisa se preocupar com isso.</p>
+</div>
+
+<h2>9. Testar no computador e no celular</h2>
+<ol>
+  <li>Salve o arquivo no editor (Ctrl+S).</li>
+  <li>Dê um duplo clique no HTML, ou arraste-o para uma janela do Chrome. O cardápio deve abrir.</li>
+  <li>Confira nome, preços, fotos e se o aviso amarelo desapareceu (quando você colocou <code class="inline">mostrarAvisoDeModelo: false</code>).</li>
+  <li>Clique em <strong>Pedir no WhatsApp</strong>. Se o WhatsApp Web ou o aplicativo abrir com a mensagem certa e o número certo, está funcionando. (Se o número ainda for o de exemplo, a conversa não vai chegar em ninguém de verdade.)</li>
+  <li>Para ver no celular antes de publicar, a forma mais simples é publicar (próximo passo) e abrir o link no telefone. Outra opção é enviar o arquivo para você mesmo (e-mail ou pendrive) e abrir no navegador do celular — as fotos da pasta só aparecem se forem enviadas junto.</li>
+</ol>
+
+<h2>10. Publicar de graça no Netlify</h2>
+<p>O jeito mais simples é o <strong>Netlify Drop</strong>: você arrasta a pasta e ganha um endereço na internet, no estilo <code class="inline">algumnome.netlify.app</code>.</p>
+<div class="alerta">
+  <p><strong>Passo importante antes de publicar.</strong> Renomeie o arquivo do cardápio para <code class="inline">index.html</code>. Esse é o nome que a internet espera para a página inicial. Se o arquivo continuar se chamando <code class="inline">cardapio-template.html</code>, o endereço fica longo e, em alguns casos, a página inicial aparece vazia ou como uma lista de arquivos.</p>
+</div>
+<p>Como fazer:</p>
+<ol>
+  <li>Na pasta <strong>Meu Cardapio</strong>, renomeie o HTML para <code class="inline">index.html</code>. Deixe a pasta <code class="inline">fotos</code> e a <code class="inline">logo.png</code> (se existirem) ao lado desse arquivo, não “soltas” em outro lugar.</li>
+  <li>Abra o navegador em <strong>https://app.netlify.com/drop</strong>.</li>
+  <li>O Netlify permite soltar a pasta mesmo sem conta, mas o endereço pode ficar com uma senha temporária até você “reivindicar” o site. Para um cardápio que o cliente precisa abrir na hora, o melhor é <strong>criar uma conta gratuita</strong> (https://app.netlify.com/login) e entrar nela antes de soltar a pasta. Não é preciso cartão de crédito no plano gratuito.</li>
+  <li>Arraste a pasta <strong>Meu Cardapio</strong> inteira (ou um ZIP dessa pasta) para a área de envio. Não arraste só o arquivo solto se você tiver fotos na pasta.</li>
+  <li>Espere alguns segundos. Aparece um endereço terminado em <code class="inline">.netlify.app</code>. Abra esse endereço no celular e confira o cardápio e o botão do WhatsApp.</li>
+  <li>Se o site ficar particular ou pedir senha, procure nas configurações do projeto a opção de deixar o site <strong>público</strong>, para qualquer pessoa com o link abrir.</li>
+</ol>
+<div class="dica">
+  <p>Para atualizar um preço no futuro: edite o <code class="inline">index.html</code> no computador e arraste de novo a mesma pasta na página de deploys do seu site no Netlify (há uma área de “arrastar para publicar” no painel do projeto). O endereço do site continua o mesmo, e o QR code antigo continua valendo.</p>
+</div>
+
+<h2>11. Alternativa: publicar na Vercel</h2>
+<p>Se preferir, você pode publicar no <strong>Vercel Drop</strong>, em <strong>https://vercel.com/drop</strong>. Também é possível arrastar um arquivo, uma pasta ou um ZIP, sem usar GitHub.</p>
+<ol>
+  <li>Como no Netlify, renomeie o cardápio para <code class="inline">index.html</code> e mantenha as fotos na mesma pasta.</li>
+  <li>Abra <code class="inline">https://vercel.com/drop</code> e solte a pasta.</li>
+  <li><strong>Sem conta, o site da Vercel é temporário e expira em cerca de uma hora.</strong> Para o cardápio do balcão, isso não serve. Assim que o endereço aparecer, use o botão de <strong>reivindicar o projeto</strong> (Claim Project) e crie uma conta gratuita, ainda dentro desse prazo. Com a conta, o site permanece no ar.</li>
+  <li>Se você já estiver conectado, a Vercel pede o nome do projeto e publica em um endereço terminado em <code class="inline">.vercel.app</code>.</li>
+  <li>Se a pasta não tiver um <code class="inline">index.html</code>, a Vercel pergunta qual arquivo deve ser a página inicial. Escolha o seu HTML. Mesmo assim, é mais seguro já enviar com o nome <code class="inline">index.html</code>.</li>
+</ol>
+<div class="ok">
+  <p>Os dois serviços têm plano gratuito suficiente para um cardápio simples. Escolha um e fique com ele, para não trocar o link (e o QR) toda hora. O Netlify Drop costuma ser o caminho mais direto para quem está começando.</p>
+</div>
+
+<h2>12. Gerar o QR code</h2>
+<p>Com o link publicado em mãos (aquele que termina em <code class="inline">.netlify.app</code> ou <code class="inline">.vercel.app</code>), transforme-o em um QR code. Dois geradores gratuitos, usados há anos:</p>
+<ul>
+  <li><strong>QRCode Monkey</strong> — <code class="inline">https://www.qrcode-monkey.com</code></li>
+  <li><strong>goQR.me</strong> — <code class="inline">https://goqr.me</code></li>
+</ul>
+<ol>
+  <li>Abra um dos sites acima.</li>
+  <li>Cole o link completo do seu cardápio, incluindo o <code class="inline">https://</code> no começo.</li>
+  <li>Gere o QR e baixe a imagem em PNG (ou PDF, se o site oferecer). Não é preciso criar conta para o uso básico.</li>
+  <li>Teste: abra a câmera do celular (ou o aplicativo do WhatsApp, na opção de escanear) e aponte para o QR. Tem de abrir o cardápio, não uma página de erro.</li>
+</ol>
+<div class="alerta">
+  <p>Não gere o QR a partir de um arquivo no seu computador (<code class="inline">C:\Users\...</code> ou <code class="inline">index.html</code> solto). O cliente precisa de um link da internet. Também não use um link que ainda esteja com senha, nem um link temporário da Vercel que você não reivindicou.</p>
+</div>
+<div class="dica">
+  <p>Se o gerador tiver opção de cor, mantenha o QR escuro em fundo branco, com uma margem clara em volta. QR muito estilizado, fino ou em cima de foto escura pode falhar na leitura do celular do cliente.</p>
+</div>
+
+<h2>13. Imprimir o QR e colocar no balcão e nas mesas</h2>
+<ol>
+  <li>Abra a imagem do QR no computador e imprima em papel comum ou, se puder, em papel um pouco mais grosso. Uma loja de impressão ou papelaria também faz isso barato.</li>
+  <li>No <strong>balcão</strong>, use um tamanho maior (cerca de 8 × 8 cm ou mais), em local visível, sem reflexo forte de luz.</li>
+  <li>Nas <strong>mesas</strong>, 5 × 5 cm costuma ser suficiente. Você pode plastificar, colocar num display de acrílico ou colar num cardápio de papel.</li>
+  <li>Escreva uma frase curta perto do QR, por exemplo: <strong>“Aponte a câmera do celular, veja o cardápio e peça pelo WhatsApp.”</strong></li>
+  <li>Teste depois de impresso, de pé, como o cliente faria. Se a tinta estiver clara ou o QR muito pequeno, imprima de novo um pouco maior.</li>
+</ol>
+
+<h2>14. Divulgar no Instagram e no status do WhatsApp</h2>
+<h3>Bio do Instagram</h3>
+<p>Abra o Instagram do negócio → Editar perfil → site ou links da bio, e cole o mesmo endereço do cardápio (<code class="inline">https://....netlify.app</code> ou <code class="inline">.vercel.app</code>). Assim, quem visita o perfil abre o cardápio direto, sem procurar o número.</p>
+<p>Se a sua conta só permite um link, esse deve ser o do cardápio. Nas publicações e nos stories, você pode mostrar o QR e pedir para o cliente apontar a câmera.</p>
+<h3>Status do WhatsApp</h3>
+<p>No WhatsApp, crie um status com a imagem do QR e uma frase do tipo: “Peça pelo cardápio digital” + o link. O status some em 24 horas; vale republicar especialmente no horário do almoço e no fim da tarde.</p>
+<p>Você também pode fixar o link na mensagem automática de ausência ou na descrição do recado do WhatsApp Business, se usar.</p>
+
+<figure>
+  <img src="screenshots/pdf-rodape.png" alt="Rodapé do exemplo, com aviso de que a lanchonete é fictícia" style="max-height: 95mm; width: auto; max-width: 90%;">
+  <figcaption>O exemplo do Lanche do Zé é fictício — inclusive o WhatsApp 5531900000000. Não envie pedido para esse número.</figcaption>
+</figure>
+
+<h2>15. Perguntas frequentes e erros comuns</h2>
+<dl class="faq">
+  <dt>Preciso pagar todo mês?</dt>
+  <dd>Não. O arquivo é seu. O plano gratuito do Netlify ou da Vercel é suficiente para um cardápio desse tipo. Você só pagaria se no futuro quisesse um endereço próprio (por exemplo, <code class="inline">www.sualanchonete.com.br</code>), e isso é opcional.</dd>
+
+  <dt>E se eu errar um preço?</dt>
+  <dd>Abra o <code class="inline">index.html</code>, troque o número (com ponto: <code class="inline">12.50</code>), salve e publique de novo arrastando a pasta. O link e o QR não mudam.</dd>
+
+  <dt>O WhatsApp abre, mas o número está errado.</dt>
+  <dd>Confira o formato 55 + DDD + número, só dígitos. Em celular de Minas, o 9 depois do DDD precisa estar lá: <code class="inline">55319...</code>. Um dígito a menos ou a mais manda a conversa para outra pessoa ou para ninguém.</dd>
+
+  <dt>As fotos não aparecem no site publicado.</dt>
+  <dd>Em geral, a pasta <code class="inline">fotos</code> não foi enviada junto, ou o nome no HTML não é idêntico ao do arquivo (incluindo .jpg e .png, e maiúsculas). Envie de novo a pasta completa. Links quebrados ou de Drive/WhatsApp também falham.</dd>
+
+  <dt>A página inicial dá erro ou mostra uma lista de arquivos.</dt>
+  <dd>O arquivo provavelmente não se chama <code class="inline">index.html</code>, ou ele está dentro de uma subpasta. O <code class="inline">index.html</code> deve ficar na raiz da pasta que você arrasta.</dd>
+
+  <dt>O site do Netlify pede senha.</dt>
+  <dd>Isso acontece quando o projeto foi enviado sem conta ou ficou marcado como particular. Entre na sua conta, reivindique o site e deixe-o público. Só então gere o QR.</dd>
+
+  <dt>O site da Vercel sumiu no dia seguinte.</dt>
+  <dd>A publicação foi feita sem conta e expirou (cerca de uma hora). Publique de novo em <code class="inline">https://vercel.com/drop</code> e reivindique o projeto na hora, com uma conta gratuita.</dd>
+
+  <dt>Depois que eu editei, a tela ficou em branco.</dt>
+  <dd>Quase sempre faltou uma vírgula, sobrou uma vírgula no fim da lista, ou as aspas foram apagadas. Compare com o arquivo original ou com o exemplo. No VS Code, um aviso vermelho costuma aparecer na linha do erro.</dd>
+
+  <dt>Preciso de internet no salão para o cardápio funcionar?</dt>
+  <dd>O cliente precisa de internet no celular (dados móveis ou o Wi-Fi da loja) para abrir o link e o WhatsApp. Você não precisa de um computador ligado no balcão.</dd>
+
+  <dt>Posso usar o exemplo do Lanche do Zé no meu negócio?</dt>
+  <dd>Use só como modelo visual. Troque nome, endereço, WhatsApp, preços e fotos. O Lanche do Zé é fictício, criado apenas para demonstração.</dd>
+</dl>
+
+<p style="margin-top: 1.4em;">Se tudo estiver certo, o caminho do cliente é este: vê o QR no balcão ou na mesa → abre o cardápio no celular → escolhe o item → toca em Pedir → a conversa chega no seu WhatsApp. Bom trabalho e bons pedidos.</p>
+
+</body>
+</html>
