@@ -25,7 +25,7 @@ O que vem neste pacote
 
 - qrcode-demo.png
   QR code de demonstração apontando para
-  https://cardapio-demo.vercel.app
+  https://cardapio-demo-six.vercel.app
 
 - vercel.json
   Faz a página inicial do site publicado servir o
